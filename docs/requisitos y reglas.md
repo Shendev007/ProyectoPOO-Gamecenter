@@ -9,7 +9,7 @@ Los requisitos funcionales (RF) describen las operaciones que el sistema permite
 | RF-02  | El sistema debe permitir al encargado buscar un cliente por DNI y consultar sus datos.                                                                   |
 | RF-03  | El sistema debe permitir al encargado editar los siguientes datos de un cliente registrado: DNI, teléfono y nametag.                                     |
 | RF-04  | El sistema debe permitir al encargado consultar la lista de clientes registrados.                                                                        |
-| RF-05  | El sistema debe permitir al encargado consultar el historial de operaciones de un cliente.                                                               |
+
 ### 2.1.2. Reglas de negocio
 
 | Código | Reglas de negocio                                                                                                                                 |
@@ -23,11 +23,11 @@ Los requisitos funcionales (RF) describen las operaciones que el sistema permite
 
 | Código | Requisito funcional                                                                                                                             |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-06  | El sistema debe permitir al encargado registrar una máquina indicando su nombre y tipo.                                                         |
-| RF-07  | El sistema debe permitir al encargado listar las máquinas y consultar su nombre, tipo, condición administrativa y disponibilidad para alquiler. |
-| RF-08  | El sistema debe permitir al encargado modificar el nombre de una máquina registrada.                                                            |
-| RF-09  | El sistema debe permitir al encargado cambiar la condición administrativa de una máquina, incluida la reactivación de una máquina retirada.     |
-| RF-10  | El sistema debe permitir al encargado consultar y modificar la tarifa por hora de cada tipo de máquina.                                         |
+| RF-05  | El sistema debe permitir al encargado registrar una máquina indicando su nombre y tipo.                                                         |
+| RF-06  | El sistema debe permitir al encargado listar las máquinas y consultar su nombre, tipo, condición administrativa y disponibilidad para alquiler. |
+| RF-07  | El sistema debe permitir al encargado modificar el nombre de una máquina registrada.                                                            |
+| RF-08  | El sistema debe permitir al encargado cambiar la condición administrativa de una máquina, incluida la reactivación de una máquina retirada.     |
+| RF-09  | El sistema debe permitir al encargado consultar y modificar la tarifa por hora de cada tipo de máquina.                                         |
 ### 2.2.2. Reglas de negocio
 
 | Código | Regla de negocio                                                                                                                                                     |
@@ -44,13 +44,13 @@ Los requisitos funcionales (RF) describen las operaciones que el sistema permite
 
 | Código | Requisito funcional                                                                                                                                                                      |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-11  | El sistema debe permitir al encargado seleccionar un cliente registrado, una máquina disponible y la duración del alquiler.                                                              |
-| RF-12  | El sistema debe calcular el importe del alquiler según la tarifa por hora y la duración seleccionada.                                                                                    |
-| RF-13  | El sistema debe permitir al encargado ingresar el dinero recibido, consultar el vuelto y confirmar el pago para registrar el alquiler.                                                   |
-| RF-14  | Al registrar el alquiler, el sistema debe guardar la fecha y hora de inicio y calcular la fecha y hora previstas de término.                                                             |
-| RF-15  | El sistema debe permitir al encargado consultar los alquileres activos, su hora prevista de término y el historial de alquileres concluidos.                                             |
-| RF-16  | El sistema debe concluir automáticamente el alquiler cuando venza el tiempo contratado. Al iniciar el programa, debe revisar los alquileres activos y concluir los que ya hayan vencido. |
-| RF-17  | El sistema debe permitir al encargado finalizar anticipadamente un alquiler activo cuando el cliente se retire, previa confirmación del encargado.                                       |
+| RF-10  | El sistema debe permitir al encargado seleccionar un cliente registrado, una máquina disponible y la duración del alquiler.                                                              |
+| RF-11  | El sistema debe calcular el importe del alquiler según la tarifa por hora y la duración seleccionada.                                                                                    |
+| RF-12  | El sistema debe permitir al encargado ingresar el dinero recibido, consultar el vuelto y confirmar el pago para registrar el alquiler.                                                   |
+| RF-13  | Al registrar el alquiler, el sistema debe guardar la fecha y hora de inicio y calcular la fecha y hora previstas de término.                                                             |
+| RF-14  | El sistema debe permitir al encargado consultar los alquileres activos, su hora prevista de término y el historial de alquileres concluidos.                                             |
+| RF-15  | El sistema debe concluir automáticamente el alquiler cuando venza el tiempo contratado. Al iniciar el programa, debe revisar los alquileres activos y concluir los que ya hayan vencido. |
+| RF-16  | El sistema debe permitir al encargado finalizar anticipadamente un alquiler activo cuando el cliente se retire, previa confirmación del encargado.                                       |
 ### 2.3.2. Reglas de negocio
 
 | Código | Regla de negocio                                                                                                                                                                                     |
@@ -69,9 +69,9 @@ Los requisitos funcionales (RF) describen las operaciones que el sistema permite
 
 | Código | Requisito funcional                                                                                                                               |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-18  | El sistema debe permitir al encargado crear un equipo indicando su nombre y seleccionando a sus cinco integrantes entre los clientes registrados. |
-| RF-19  | El sistema debe permitir al encargado modificar el nombre del equipo y sustituir integrantes.                                                     |
-| RF-20  | El sistema debe permitir al encargado listar los equipos registrados y consultar los integrantes de cada uno.                                     |
+| RF-17  | El sistema debe permitir al encargado crear un equipo indicando su nombre y seleccionando a sus cinco integrantes entre los clientes registrados. |
+| RF-18  | El sistema debe permitir al encargado modificar el nombre del equipo y sustituir integrantes.                                                     |
+| RF-19  | El sistema debe permitir al encargado listar los equipos registrados y consultar los integrantes de cada uno.                                     |
 ### 2.4.2. Reglas de negocio
 
 | Código | Requisito funcional                                                                                                                                            |
@@ -83,14 +83,14 @@ Los requisitos funcionales (RF) describen las operaciones que el sistema permite
 
 | Código | Requisito funcional                                                                                                                                                                    |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-21  | El sistema debe permitir al encargado crear un torneo indicando su nombre, fecha de inicio, cantidad de cupos, costo de inscripción y premio.                                          |
-| RF-22  | El sistema debe permitir al encargado listar los torneos y consultar el estado, los cupos disponibles, los equipos inscritos y la alineación de cada equipo en un torneo seleccionado. |
-| RF-23  | El sistema debe permitir al encargado modificar el costo de inscripción de un torneo.                                                                                                  |
-| RF-24  | El sistema debe permitir al encargado inscribir un equipo en un torneo y registrar los cinco integrantes que lo representarán y el importe de la inscripción.                          |
-| RF-25  | El sistema debe permitir al encargado eliminar un torneo vacío, previa confirmación.                                                                                                   |
-| RF-26  | El sistema debe permitir al encargado iniciar un torneo preparado y crear sus llaves de eliminación directa con los equipos inscritos.                                                 |
-| RF-27  | El sistema debe permitir al encargado consultar los enfrentamientos por ronda y registrar el ganador de cada partida.                                                                  |
-| RF-28  | El sistema debe determinar qué equipos avanzan a la siguiente ronda y registrar al campeón cuando se resuelva la final.                                                                |
+| RF-20  | El sistema debe permitir al encargado crear un torneo indicando su nombre, fecha de inicio, cantidad de cupos, costo de inscripción y premio.                                          |
+| RF-21  | El sistema debe permitir al encargado listar los torneos y consultar el estado, los cupos disponibles, los equipos inscritos y la alineación de cada equipo en un torneo seleccionado. |
+| RF-22  | El sistema debe permitir al encargado modificar el costo de inscripción de un torneo.                                                                                                  |
+| RF-23  | El sistema debe permitir al encargado inscribir un equipo en un torneo y registrar los cinco integrantes que lo representarán y el importe de la inscripción.                          |
+| RF-24  | El sistema debe permitir al encargado eliminar un torneo vacío, previa confirmación.                                                                                                   |
+| RF-25  | El sistema debe permitir al encargado iniciar un torneo preparado y crear sus llaves de eliminación directa con los equipos inscritos.                                                 |
+| RF-26  | El sistema debe permitir al encargado consultar los enfrentamientos por ronda y registrar el ganador de cada partida.                                                                  |
+| RF-27  | El sistema debe determinar qué equipos avanzan a la siguiente ronda y registrar al campeón cuando se resuelva la final.                                                                |
 ### 2.5.2. Reglas de negocio
 
 | Código | Regla de negocio                                                                                                                                                          |
@@ -112,8 +112,8 @@ Los requisitos funcionales (RF) describen las operaciones que el sistema permite
 
 | Código | Requisito funcional                                                                                                                       |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-29  | El sistema debe permitir al encargado consultar los ingresos por alquileres e inscripciones, ordenados por fecha y filtrados por período. |
-| RF-30  | Para el período seleccionado, el sistema debe mostrar el subtotal por alquileres, el subtotal por inscripciones y el total recaudado.     |
+| RF-28  | El sistema debe permitir al encargado consultar los ingresos por alquileres e inscripciones, ordenados por fecha y filtrados por período. |
+| RF-29  | Para el período seleccionado, el sistema debe mostrar el subtotal por alquileres, el subtotal por inscripciones y el total recaudado.     |
 
 ### 2.6.2. Reglas de negocio
 

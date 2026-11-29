@@ -25,6 +25,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>26</maven.compiler.release>
-        <exec.mainClass>utp.com.proyectogamecenter.ProyectoGameCenter</exec.mainClass>
+        <exec.mainClass>vista.forms.FrmPrincipal</exec.mainClass>
     </properties>
 </project>
