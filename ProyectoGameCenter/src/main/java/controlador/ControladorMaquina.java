@@ -13,7 +13,6 @@ public class ControladorMaquina {
         List<TipoMaquina> lista = new ArrayList<>();
         String sql = "SELECT id_tipo, nombre_tipo, tarifa_hora "
                    + "FROM TipoMaquina ORDER BY nombre_tipo";
-        //try with resource, cierra automáticamente la sesión al salir del bloque para que no se acumulen.
         try (Connection cn = Conexion.conectar()){
             PreparedStatement st = cn.prepareStatement(sql);
             ResultSet rs = st.executeQuery();
@@ -25,7 +24,7 @@ public class ControladorMaquina {
                 lista.add(tipo);
             }
         } catch (SQLException ex) {
-            throw new ErrorBaseDatosException("Error al listar los tipos de máquina", ex);
+            throw new ErrorBaseDatosException("Error en la base de datos al listar los tipos de máquina", ex);
         }
         return lista;
     }
@@ -33,7 +32,6 @@ public class ControladorMaquina {
     public void registrarMaquina(Maquina m){
         String sql = "INSERT INTO Maquina (id_tipo, nombre_maquina, estado_maquina) "
                    + "VALUES (?,?,?)";
-        //try with resource, cierra automáticamente la sesión al salir del bloque para que no se acumulen.
         try(Connection cn = Conexion.conectar()){
             PreparedStatement st = cn.prepareStatement(sql);
             st.setString(1,m.getTipo().getId_tipo());
@@ -41,7 +39,7 @@ public class ControladorMaquina {
             st.setString(3,m.getEstado_maquina());
             st.executeUpdate();
         } catch (SQLException ex) {
-            throw new ErrorBaseDatosException("Error al registrar la máquina", ex);
+            throw new ErrorBaseDatosException("Error en la base de datos al registrar la máquina", ex);
         }
     }
     
@@ -56,6 +54,8 @@ public class ControladorMaquina {
             PreparedStatement st = cn.prepareStatement(sql);
             ResultSet rs = st.executeQuery();
             while(rs.next()){
+                
+                //INGRESA EL TIPO DE MÁQUINA Y SUS ATRIBUTOS EN UNA MÁQUINA NUEVA
                 TipoMaquina tipo = new TipoMaquina();
                 tipo.setId_tipo(rs.getString(4));
                 tipo.setNombre_tipo(rs.getString(5));
@@ -69,7 +69,7 @@ public class ControladorMaquina {
                 lista.add(m);
             }
         } catch (SQLException ex) {
-            throw new ErrorBaseDatosException("Error al listar las máquinas", ex);
+            throw new ErrorBaseDatosException("Error en la base de datosd al listar las máquinas", ex);
         }
         return lista;
     }
@@ -81,21 +81,21 @@ public class ControladorMaquina {
                    + "    SELECT 1 FROM Alquiler "
                    + "    WHERE Alquiler.id_maquina = Maquina.id_maquina "
                    + "    AND Alquiler.estado_alquiler = 'Activo')";
-        
         try (Connection cn = Conexion.conectar()){
             PreparedStatement st = cn.prepareStatement(sql);
             st.setString(1, m.getNombre_maquina());
             st.setString(2, m.getEstado_maquina());
             st.setString(3, m.getId_maquina());
             
-            //valida filas afectadas
+            //EJECUTA LA CONSULTA Y VALIDA LAS FILAS AFECTADAS
             int fila = st.executeUpdate();
             if(fila==0){
-                throw new IllegalStateException("No se guardaron los cambios. Verifica que la máquina seleccionada, " 
+                throw new IllegalStateException("No se guardaron los cambios. Verifica la máquina seleccionada, " 
                         + "si tiene un alquiler activo debe conservar su estado actual.");
             }
+            
         } catch (SQLException ex) {
-            throw new ErrorBaseDatosException("Error al modificar la máquina", ex);
+            throw new ErrorBaseDatosException("Error en la base de datos al modificar la máquina", ex);
         }
     }
     
@@ -108,7 +108,7 @@ public class ControladorMaquina {
             st.setString(2, t.getId_tipo());
             st.executeUpdate();
         } catch (SQLException ex) {
-            throw new ErrorBaseDatosException("Error al actualizar la tarifa por hora", ex);
+            throw new ErrorBaseDatosException("Error en la base de datos al actualizar la tarifa por hora", ex);
         }
     }
 }

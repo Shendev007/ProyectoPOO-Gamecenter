@@ -12,7 +12,6 @@ public class ControladorCliente {
         List<Cliente> lista = new ArrayList<>();
         String sql = "SELECT id_cliente, dni, nombre_cliente, telefono, nametag "
                    + "FROM Cliente";
-        //try with resource, cierra automáticamente la sesión al salir del bloque para que no se acumulen.
         try (Connection cn = Conexion.conectar()){
             PreparedStatement st = cn.prepareStatement(sql);
             ResultSet rs = st.executeQuery();
@@ -26,7 +25,7 @@ public class ControladorCliente {
                 lista.add(c);
             }
         } catch (SQLException ex) {
-            throw new ErrorBaseDatosException("Error al listar los clientes", ex);
+            throw new ErrorBaseDatosException("Error en la base de datos al listar los clientes", ex);
         }
         return lista;
     }
@@ -35,7 +34,6 @@ public class ControladorCliente {
         Cliente c = null;
         String sql = "SELECT id_cliente, dni, nombre_cliente, telefono, nametag "
                    + "FROM Cliente WHERE dni = ?";
-        //try with resource, cierra automáticamente la sesión al salir del bloque para que no se acumulen.
         try(Connection cn = Conexion.conectar()) {      
             PreparedStatement st = cn.prepareStatement(sql);
             st.setString(1, dni);
@@ -49,7 +47,7 @@ public class ControladorCliente {
                 c.setNametag(rs.getString(5));
             }
         } catch (SQLException ex){
-            throw new ErrorBaseDatosException("Error al buscar el cliente por DNI", ex);
+            throw new ErrorBaseDatosException("Error en la base de datos al buscar el cliente por DNI", ex);
         }
         return c;
     }
@@ -57,7 +55,6 @@ public class ControladorCliente {
     public void registrarCliente (Cliente c){
         String sql = "INSERT INTO Cliente(dni, nombre_cliente, telefono, nametag) "
                    + "VALUES (?,?,?,?)";
-        //try with resource, cierra automáticamente la sesión al salir del bloque para que no se acumulen.
         try(Connection cn = Conexion.conectar()){
             PreparedStatement st = cn.prepareStatement(sql);
             st.setString(1,c.getDni());
@@ -66,7 +63,7 @@ public class ControladorCliente {
             st.setString(4,c.getNametag());
             st.executeUpdate();
         } catch (SQLException ex) {
-            throw new ErrorBaseDatosException("Error al registrar un cliente", ex);
+            throw new ErrorBaseDatosException("Error en la base de datos al registrar un cliente", ex);
         }
     }
     
@@ -83,8 +80,7 @@ public class ControladorCliente {
             st.setString(5, c.getId_cliente());
             st.executeUpdate();
         } catch (SQLException ex) {
-            throw new ErrorBaseDatosException("Error al modificar el cliente", ex);
+            throw new ErrorBaseDatosException("Error en la base de datos al modificar el cliente", ex);
         }
-        
     }
 }

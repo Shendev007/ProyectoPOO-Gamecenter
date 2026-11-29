@@ -27,11 +27,10 @@ public class TipoMaquina {
         return tarifa_hora;
     }
 
-    //Se indica la condición para llamar al setTarifa_hora
-    public void setTarifa_hora(double tarifa_hora) {
-        
+    //SE DECLARA LA RESTRICCIÓN PARA LLAMAR AL setTarifa_hora
+    public void setTarifa_hora(double tarifa_hora) {  
         if(!Double.isFinite(tarifa_hora)|| tarifa_hora<= 0){
-            throw new IllegalArgumentException("La tarifa por hora debe ser mayor que cero");
+            throw new IllegalArgumentException("La tarifa por hora debe ser mayor que cero.");
         }
         this.tarifa_hora = tarifa_hora;
     }

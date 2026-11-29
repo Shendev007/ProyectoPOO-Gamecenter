@@ -7,7 +7,13 @@ public class Maquina {
     private String nombre_maquina;
     private TipoMaquina tipo;
     private String estado_maquina;
-
+    
+    //DEVUELVE EL NOMBRE AL IMPRIMIR EL OBJETO
+    @Override
+    public String toString(){
+        return nombre_maquina;
+    }
+    
     public String getId_maquina() {
         return id_maquina;
     }
@@ -20,11 +26,10 @@ public class Maquina {
         return nombre_maquina;
     }
 
-    //Se indica la condición para llamar al setNombre_maquina
+    //SE DECLARA LA RESTRICCIÓN PARA LLAMAR AL setNombre_maquina
     public void setNombre_maquina(String nombre_maquina) {
-        
         if (nombre_maquina == null || nombre_maquina.isBlank()) {
-            throw new IllegalArgumentException("Ingresa el nombre de la máquina.");
+            throw new IllegalArgumentException("Debe ingresar el nombre de la máquina.");
         }
         this.nombre_maquina = nombre_maquina.trim();
     }
@@ -42,10 +47,6 @@ public class Maquina {
     }
 
     public void setEstado_maquina(String estado_maquina) {
-
-        if(!estado_maquina.equals("Habilitada")  && !estado_maquina.equals("Mantenimiento") && !estado_maquina.equals("Retirada")){
-            throw new IllegalArgumentException("Ingresa un estado de máquina válido.");
-        }
         this.estado_maquina = estado_maquina;
     }
 }

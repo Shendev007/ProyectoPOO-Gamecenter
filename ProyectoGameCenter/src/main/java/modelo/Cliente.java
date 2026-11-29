@@ -21,29 +21,25 @@ public class Cliente {
         return dni;
     }
 
-    //Se indica la condición para llamar al setDni
-    public void setDni(String dni) {
-        
+    //SE DECLARA LA RESTRICCIÓN PARA LLAMAR AL setDni
+    public void setDni(String dni) { 
         if(!dni.matches("[0-9]{8}")){
-            throw new IllegalArgumentException("El DNI es obligatorio y debe contener exactamente 8 dígitos");
+            throw new IllegalArgumentException("El DNI es obligatorio y debe contener exactamente 8 dígitos.");
         }
-        
         this.dni = dni;
-        
     }
 
     public String getNombre() {
         return nombre;
     }
     
-    //Se indica la condición para llamar al setNombre
+    //SE DECLARA LA RESTRICCIÓN PARA LLAMAR AL setNombre
     public void setNombre(String nombre) {
         if(nombre.isBlank()){
-            throw new IllegalArgumentException("Debe ingresar el nombre del cliente");
+            throw new IllegalArgumentException("Debe ingresar el nombre del cliente.");
         }
-        
         if(!nombre.matches("\\p{L}+( +\\p{L}+)*")){
-            throw new IllegalArgumentException("El nombre solo puede contener letras y espacios");
+            throw new IllegalArgumentException("El nombre solo puede contener letras y espacios.");
         }
         this.nombre = nombre;
     }
@@ -52,27 +48,23 @@ public class Cliente {
         return telefono;
     }
 
-    //Se indica la condición para llamar al setTelefono
+    //SE DECLARA LA RESTRICCIÓN PARA LLAMAR AL setTelefono
     public void setTelefono(String telefono) {
-        
         if(telefono == null || telefono.isBlank()){
             this.telefono = null;
             return;
         }
-        
         if(!telefono.matches("9[0-9]{8}")){
-            throw new IllegalArgumentException("El telefono debe comenzar con 9 y tener exactamente 9 dígitos");
+            throw new IllegalArgumentException("El telefono debe comenzar con 9 y tener exactamente 9 dígitos.");
         }
-        
         this.telefono = telefono;
-        
     }
 
     public String getNametag() {
         return nametag;
     }
     
-    //Se indica la condición para llamar al setNametag
+    //SE DECLARA LA RESTRICCIÓN PARA LLAMAR AL setNametag
     public void setNametag(String nametag) {
         if(nametag == null || nametag.isBlank()){
             this.nametag = null;

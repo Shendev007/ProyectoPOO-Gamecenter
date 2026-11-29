@@ -1,6 +1,5 @@
 
 USE gamecenter;
-SET SESSION time_zone = '-05:00';
 
 # ------------------
 # INSERT DE CLIENTES

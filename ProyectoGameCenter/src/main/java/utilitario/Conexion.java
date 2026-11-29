@@ -6,7 +6,7 @@ import java.sql.*;
 public class Conexion {
     
    /*
-    Reemplazar url, usuario y clave por el que corresponda.
+    REEMPLAZAR url, usuario, clave POR EL QUE CORRESPONDA
    */
     public static Connection conectar() {
         String url = "jdbc:mysql://localhost:3306/gamecenter";
