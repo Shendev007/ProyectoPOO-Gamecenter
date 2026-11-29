@@ -113,8 +113,6 @@ public class PnlMaquina extends javax.swing.JPanel {
         lblComputadoraFoto = new javax.swing.JLabel();
         lblConsolaFoto = new javax.swing.JLabel();
 
-        tabMaquina.setBackground(new java.awt.Color(52, 78, 105));
-
         jPanel1.setBackground(new java.awt.Color(70, 105, 140));
 
         jLabel2.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
@@ -165,12 +163,12 @@ public class PnlMaquina extends javax.swing.JPanel {
                             .addComponent(jLabel3))
                         .addGap(84, 84, 84)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(cbxEstadoNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(rbComputadora)
                                 .addGap(18, 18, 18)
                                 .addComponent(rbConsola))
-                            .addComponent(txtNombreNuevo)))
+                            .addComponent(txtNombreNuevo)
+                            .addComponent(cbxEstadoNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(72, 72, 72)
                         .addComponent(btnGrabar)))

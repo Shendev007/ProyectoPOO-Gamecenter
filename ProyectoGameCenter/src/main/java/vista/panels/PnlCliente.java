@@ -68,7 +68,6 @@ public class PnlCliente extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         txtBuscarDni = new javax.swing.JTextField();
-        btnConsultarDni = new javax.swing.JToggleButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablaClientes = new javax.swing.JTable();
         lblClienteCod = new javax.swing.JLabel();
@@ -82,8 +81,9 @@ public class PnlCliente extends javax.swing.JPanel {
         txtNametagModificar = new javax.swing.JTextField();
         btnGuardarCambios = new javax.swing.JButton();
         jLabel14 = new javax.swing.JLabel();
-        btnRecargar = new javax.swing.JToggleButton();
         jLabel1 = new javax.swing.JLabel();
+        btnConsultar = new javax.swing.JButton();
+        btnRecargar = new javax.swing.JButton();
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -97,8 +97,6 @@ public class PnlCliente extends javax.swing.JPanel {
             }
         ));
         jScrollPane2.setViewportView(jTable2);
-
-        tabCliente.setBackground(new java.awt.Color(52, 78, 105));
 
         jPanel1.setBackground(new java.awt.Color(70, 105, 140));
 
@@ -203,11 +201,6 @@ public class PnlCliente extends javax.swing.JPanel {
         txtBuscarDni.setBackground(new java.awt.Color(32, 48, 64));
         txtBuscarDni.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
 
-        btnConsultarDni.setBackground(new java.awt.Color(32, 48, 64));
-        btnConsultarDni.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        btnConsultarDni.setText("Consultar");
-        btnConsultarDni.addActionListener(this::btnConsultarDniActionPerformed);
-
         tablaClientes.setBackground(new java.awt.Color(32, 48, 64));
         tablaClientes.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         tablaClientes.setModel(new javax.swing.table.DefaultTableModel(
@@ -272,14 +265,18 @@ public class PnlCliente extends javax.swing.JPanel {
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel14.setText("MODIFICAR");
 
-        btnRecargar.setBackground(new java.awt.Color(32, 48, 64));
-        btnRecargar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        btnRecargar.setText("Recargar");
-        btnRecargar.addActionListener(this::btnRecargarActionPerformed);
-
         jLabel1.setFont(new java.awt.Font("Dubai", 1, 36)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("LISTA DE CLIENTES");
+
+        btnConsultar.setBackground(new java.awt.Color(32, 48, 64));
+        btnConsultar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
+        btnConsultar.setText("Consultar");
+        btnConsultar.addActionListener(this::btnConsultarActionPerformed);
+
+        btnRecargar.setBackground(new java.awt.Color(32, 48, 64));
+        btnRecargar.setText("↻");
+        btnRecargar.addActionListener(this::btnRecargarActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -290,50 +287,51 @@ public class PnlCliente extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(jLabel14, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel2Layout.createSequentialGroup()
                             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addGroup(jPanel2Layout.createSequentialGroup()
-                                    .addGap(168, 168, 168)
-                                    .addComponent(jLabel10))
+                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(jPanel2Layout.createSequentialGroup()
+                                            .addGap(168, 168, 168)
+                                            .addComponent(jLabel10))
+                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                            .addGap(126, 126, 126)
+                                            .addComponent(jLabel11)))
+                                    .addGap(18, 18, 18)
+                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(txtDniModificar)
+                                        .addComponent(txtNombreModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGap(109, 109, 109)
+                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addComponent(jLabel12)
+                                        .addComponent(jLabel13))
+                                    .addGap(18, 18, 18))
                                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                                    .addGap(126, 126, 126)
-                                    .addComponent(jLabel11)))
-                            .addGap(18, 18, 18)
-                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(txtDniModificar)
-                                .addComponent(txtNombreModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGap(109, 109, 109)
-                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jLabel12)
-                                .addComponent(jLabel13))
-                            .addGap(18, 18, 18)
+                                    .addGap(333, 333, 333)
+                                    .addComponent(btnGuardarCambios)
+                                    .addGap(35, 35, 35)))
                             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addComponent(txtNametagModificar)
                                 .addComponent(txtTelefonoModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGap(96, 137, Short.MAX_VALUE))
-                        .addComponent(jLabel14, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGap(333, 333, 333)
-                        .addComponent(btnGuardarCambios)
-                        .addGap(319, 319, 319))
+                            .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(38, 38, 38)
                         .addComponent(lblClienteCod, javax.swing.GroupLayout.PREFERRED_SIZE, 442, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(368, 368, 368))))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(36, 36, 36)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                        .addGap(72, 72, 72)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel7)
                         .addGap(18, 18, 18)
                         .addComponent(txtBuscarDni, javax.swing.GroupLayout.PREFERRED_SIZE, 311, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnConsultarDni, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnRecargar, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(183, 183, 183)
+                        .addComponent(btnRecargar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 782, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 42, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -341,16 +339,14 @@ public class PnlCliente extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(txtBuscarDni, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel7))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnRecargar)
-                        .addComponent(btnConsultarDni)))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtBuscarDni, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel7)
+                    .addComponent(btnRecargar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(jLabel14)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblClienteCod)
@@ -368,10 +364,10 @@ public class PnlCliente extends javax.swing.JPanel {
                     .addComponent(txtNametagModificar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(btnGuardarCambios)
-                .addGap(66, 66, 66))
+                .addGap(54, 54, 54))
         );
 
-        tabCliente.addTab("Modificar", jPanel2);
+        tabCliente.addTab("Lista y Modificar", jPanel2);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -407,37 +403,6 @@ public class PnlCliente extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error de base de datos", JOptionPane.ERROR_MESSAGE); ex.printStackTrace();
         }
     }//GEN-LAST:event_btnGrabarActionPerformed
-
-    private void btnConsultarDniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarDniActionPerformed
-         String dni = txtBuscarDni.getText();
-        if(!dni.matches("[0-9]{8}") || dni.isBlank()){
-            JOptionPane.showMessageDialog(this, "Ingresa un DNI de 8 dígitos", "Error de ingreso", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        
-        try {
-            Cliente c = con.buscarPorDni(dni);
-            if(c==null){
-                JOptionPane.showMessageDialog(this, "Cliente no encontrado", "Error de ingreso", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            DefaultTableModel dt = (DefaultTableModel) tablaClientes.getModel();
-            dt.setRowCount(0);
-            Object o[] ={c.getId_cliente(), c.getDni(), c.getNombre(),
-                    c.getTelefono(), c.getNametag()
-            };
-            dt.addRow(o);
-            
-            txtBuscarDni.setText("");
-        } catch (ErrorBaseDatosException ex){
-            JOptionPane.showMessageDialog(this, ex.getMessage(),"Error de base de datos", JOptionPane.ERROR_MESSAGE); ex.printStackTrace();
-        }
-    }//GEN-LAST:event_btnConsultarDniActionPerformed
-
-    private void btnRecargarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRecargarActionPerformed
-        recargarClientes();
-    }//GEN-LAST:event_btnRecargarActionPerformed
 
     private void tablaClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaClientesMouseClicked
         int fila = tablaClientes.getSelectedRow();
@@ -483,11 +448,42 @@ public class PnlCliente extends javax.swing.JPanel {
         
     }//GEN-LAST:event_btnGuardarCambiosActionPerformed
 
+    private void btnConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarActionPerformed
+        String dni = txtBuscarDni.getText();
+        if(!dni.matches("[0-9]{8}") || dni.isBlank()){
+            JOptionPane.showMessageDialog(this, "Ingresa un DNI de 8 dígitos", "Error de ingreso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        try {
+            Cliente c = con.buscarPorDni(dni);
+            if(c==null){
+                JOptionPane.showMessageDialog(this, "Cliente no encontrado", "Error de ingreso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            DefaultTableModel dt = (DefaultTableModel) tablaClientes.getModel();
+            dt.setRowCount(0);
+            Object o[] ={c.getId_cliente(), c.getDni(), c.getNombre(),
+                    c.getTelefono(), c.getNametag()
+            };
+            dt.addRow(o);
+            
+            txtBuscarDni.setText("");
+        } catch (ErrorBaseDatosException ex){
+            JOptionPane.showMessageDialog(this, ex.getMessage(),"Error de base de datos", JOptionPane.ERROR_MESSAGE); ex.printStackTrace();
+        }
+    }//GEN-LAST:event_btnConsultarActionPerformed
+
+    private void btnRecargarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRecargarActionPerformed
+        recargarClientes();
+    }//GEN-LAST:event_btnRecargarActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JToggleButton btnConsultarDni;
+    private javax.swing.JButton btnConsultar;
     private javax.swing.JButton btnGrabar;
     private javax.swing.JButton btnGuardarCambios;
-    private javax.swing.JToggleButton btnRecargar;
+    private javax.swing.JButton btnRecargar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

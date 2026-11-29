@@ -2,6 +2,7 @@
 package vista.panels;
 
 import controlador.ControladorReporte;
+import java.awt.Dimension;
 import java.math.BigDecimal;
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -9,6 +10,10 @@ import java.util.*;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.dto.IngresoDiarioDTO;
+import modelo.dto.UsoMaquinaDTO;
+import org.jfree.chart.*;
+import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.data.category.DefaultCategoryDataset;
 import utilitario.*;
 
 public class PnlReportesAlquiler extends javax.swing.JPanel {
@@ -28,6 +33,25 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
     public String formatearTiempo(int minutos){
         return (minutos/60) + " h " + (minutos % 60) + " min";
     }
+    
+    public void mostrarGraficoUso(List<UsoMaquinaDTO> m){
+        DefaultCategoryDataset datos = new DefaultCategoryDataset();
+        
+        for(UsoMaquinaDTO maquina:m){
+            double horas = maquina.getMinutosContratados() / 60.0;
+            datos.addValue(horas, "Horas contratadas", maquina.getNombreMaquina());
+        }
+        
+        JFreeChart grafico = ChartFactory.createBarChart("", "Máquina", "Horas contratadas", datos, 
+                PlotOrientation.HORIZONTAL, false, true, false);
+        grafico.getCategoryPlot().setNoDataMessage("No hay máqinas registradas.");
+        
+        ChartPanel panelGrafico = new ChartPanel(grafico);
+        int alto = Math.max(240, 80 + m.size() * 36);
+        panelGrafico.setPreferredSize(new Dimension(560, alto));
+        
+        scrollUsoMaquinas.setViewportView(panelGrafico);
+    }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -37,12 +61,17 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
         txtDesde = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         txtHasta = new javax.swing.JTextField();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tablaIngresos = new javax.swing.JTable();
         btnConsultar = new javax.swing.JButton();
+        jTabbedPane1 = new javax.swing.JTabbedPane();
+        jPanel1 = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tablaIngresos = new javax.swing.JTable();
         lblTotalAlquileres = new javax.swing.JLabel();
         lblTiempoTotal = new javax.swing.JLabel();
         lblIngresoTotal = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        scrollUsoMaquinas = new javax.swing.JScrollPane();
 
         setBackground(new java.awt.Color(70, 105, 140));
 
@@ -61,6 +90,13 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
 
         txtHasta.setBackground(new java.awt.Color(32, 48, 64));
         txtHasta.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
+
+        btnConsultar.setBackground(new java.awt.Color(32, 48, 64));
+        btnConsultar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
+        btnConsultar.setText("Consultar");
+        btnConsultar.addActionListener(this::btnConsultarActionPerformed);
+
+        jPanel1.setBackground(new java.awt.Color(52, 78, 105));
 
         tablaIngresos.setBackground(new java.awt.Color(32, 48, 64));
         tablaIngresos.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
@@ -83,12 +119,7 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
         tablaIngresos.setShowHorizontalLines(true);
         tablaIngresos.setShowVerticalLines(true);
         tablaIngresos.getTableHeader().setReorderingAllowed(false);
-        jScrollPane1.setViewportView(tablaIngresos);
-
-        btnConsultar.setBackground(new java.awt.Color(32, 48, 64));
-        btnConsultar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        btnConsultar.setText("Consultar");
-        btnConsultar.addActionListener(this::btnConsultarActionPerformed);
+        jScrollPane2.setViewportView(tablaIngresos);
 
         lblTotalAlquileres.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         lblTotalAlquileres.setText("Alquileres:");
@@ -99,46 +130,90 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
         lblIngresoTotal.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         lblIngresoTotal.setText("Ingreso total:");
 
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(lblTotalAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblTiempoTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(26, 26, 26)
+                        .addComponent(lblIngresoTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 780, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(50, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 369, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(7, 7, 7)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTotalAlquileres)
+                    .addComponent(lblTiempoTotal)
+                    .addComponent(lblIngresoTotal))
+                .addContainerGap(20, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Ingresos diarios", jPanel1);
+
+        jPanel2.setBackground(new java.awt.Color(52, 78, 105));
+
+        jLabel2.setFont(new java.awt.Font("Dubai", 1, 28)); // NOI18N
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setText("Horas Contratadas por Máquina");
+
+        scrollUsoMaquinas.setBackground(new java.awt.Color(52, 78, 105));
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 848, Short.MAX_VALUE)
+                .addContainerGap())
+            .addComponent(scrollUsoMaquinas)
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrollUsoMaquinas, javax.swing.GroupLayout.DEFAULT_SIZE, 377, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("Uso por máquina", jPanel2);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(79, 79, 79)
-                                .addComponent(jLabel7)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jLabel8)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtHasta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(40, 40, 40)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(6, 6, 6)
-                                        .addComponent(lblTotalAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(39, 39, 39)
-                                        .addComponent(lblTiempoTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(lblIngresoTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 780, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addGap(0, 34, Short.MAX_VALUE)))
-                .addContainerGap())
+                .addGap(136, 136, 136)
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtHasta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jTabbedPane1)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(44, 44, 44)
+                .addGap(18, 18, 18)
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -147,14 +222,8 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
                     .addComponent(jLabel8)
                     .addComponent(txtHasta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnConsultar))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 381, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblTotalAlquileres)
-                    .addComponent(lblTiempoTotal)
-                    .addComponent(lblIngresoTotal))
-                .addContainerGap(46, Short.MAX_VALUE))
+                .addGap(44, 44, 44)
+                .addComponent(jTabbedPane1))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -182,9 +251,14 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
                 totalIngresos = totalIngresos.add(i.getIngresoTotal());
             }
             
+            List<UsoMaquinaDTO> m = con.listarUsoPorMaquina(desde, hasta);
+            
             lblTotalAlquileres.setText("Alquileres: "+ totalAlquileres);
             lblTiempoTotal.setText("Tiempo contratado: "+ formatearTiempo(totalMinutos));
             lblIngresoTotal.setText(String.format("Ingreso total: S/ %.2f", totalIngresos));
+            
+            //RETORNA LOS GRÁFICOS CREADOS CON JFreeChart
+            mostrarGraficoUso(m);
             
             if (lista.isEmpty()){
                 JOptionPane.showMessageDialog(this,"No se registraron alquileres en el período seleccionado","Error de selección", JOptionPane.WARNING_MESSAGE);
@@ -198,16 +272,20 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_btnConsultarActionPerformed
 
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnConsultar;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JLabel lblIngresoTotal;
     private javax.swing.JLabel lblTiempoTotal;
     private javax.swing.JLabel lblTotalAlquileres;
+    private javax.swing.JScrollPane scrollUsoMaquinas;
     private javax.swing.JTable tablaIngresos;
     private javax.swing.JTextField txtDesde;
     private javax.swing.JTextField txtHasta;

@@ -193,8 +193,6 @@ public class PnlAlquiler extends javax.swing.JPanel {
         btnRecargarHistorial = new javax.swing.JButton();
         jLabel13 = new javax.swing.JLabel();
 
-        tabAlquiler.setBackground(new java.awt.Color(52, 78, 105));
-
         jPanel1.setBackground(new java.awt.Color(70, 105, 140));
 
         jLabel1.setFont(new java.awt.Font("Dubai", 1, 36)); // NOI18N

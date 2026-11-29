@@ -24,6 +24,7 @@ vista\panels\PnlReportesAlquiler.class
 vista\panels\PnlMaquina.class
 controlador\ControladorMaquina.class
 vista\panels\PnlCliente$2.class
+modelo\dto\UsoMaquinaDTO.class
 utilitario\Conexion.class
 vista\dialogs\DlgConfirmarFinAlquilerEmergente$1.class
 utilitario\PruebaConexion.class
