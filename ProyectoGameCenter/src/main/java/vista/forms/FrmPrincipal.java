@@ -5,6 +5,7 @@ import java.awt.CardLayout;
 import vista.panels.PnlAlquiler;
 import vista.panels.PnlCliente;
 import vista.panels.PnlMaquina;
+import vista.panels.PnlReportesAlquiler;
 
 public class FrmPrincipal extends javax.swing.JFrame {
     
@@ -13,6 +14,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         pnlContenido.add(new PnlAlquiler(), "alquiler");
         pnlContenido.add(new PnlCliente(), "clientes");
         pnlContenido.add(new PnlMaquina(), "maquinas");
+        pnlContenido.add(new PnlReportesAlquiler(), "reportes");
         
         //AJUSTA EL TAMAÑO DE LOS COMPONENTES AL PREFERIDO.
         pack();
@@ -37,7 +39,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         tbtnEquipos = new javax.swing.JToggleButton();
         tbtnMaquinas = new javax.swing.JToggleButton();
         tbtnClientes = new javax.swing.JToggleButton();
-        tbtnVentas = new javax.swing.JToggleButton();
+        tbtnReportes = new javax.swing.JToggleButton();
         pnlContenido = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -81,11 +83,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
         tbtnClientes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 2, true));
         tbtnClientes.addActionListener(this::tbtnClientesActionPerformed);
 
-        tbtnVentas.setBackground(new java.awt.Color(32, 45, 56));
-        btngMenu.add(tbtnVentas);
-        tbtnVentas.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        tbtnVentas.setText("VENTAS");
-        tbtnVentas.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 2, true));
+        tbtnReportes.setBackground(new java.awt.Color(32, 45, 56));
+        btngMenu.add(tbtnReportes);
+        tbtnReportes.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
+        tbtnReportes.setText("REPORTES");
+        tbtnReportes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 2, true));
+        tbtnReportes.addActionListener(this::tbtnReportesActionPerformed);
 
         javax.swing.GroupLayout pnlMenuLayout = new javax.swing.GroupLayout(pnlMenu);
         pnlMenu.setLayout(pnlMenuLayout);
@@ -100,7 +103,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                     .addComponent(tbtnEquipos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(tbtnMaquinas, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(tbtnClientes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(tbtnVentas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(tbtnReportes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         pnlMenuLayout.setVerticalGroup(
@@ -118,7 +121,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(tbtnTorneos, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
-                .addComponent(tbtnVentas, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
+                .addComponent(tbtnReportes, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
                 .addGap(24, 24, 24))
         );
 
@@ -143,6 +146,10 @@ public class FrmPrincipal extends javax.swing.JFrame {
         mostrarPanel("maquinas");
     }//GEN-LAST:event_tbtnMaquinasActionPerformed
 
+    private void tbtnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tbtnReportesActionPerformed
+        mostrarPanel("reportes");
+    }//GEN-LAST:event_tbtnReportesActionPerformed
+
     public static void main(String args[]) {
         /* Create and display the form */
         com.formdev.flatlaf.FlatDarkLaf.setup();
@@ -161,7 +168,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private javax.swing.JToggleButton tbtnClientes;
     private javax.swing.JToggleButton tbtnEquipos;
     private javax.swing.JToggleButton tbtnMaquinas;
+    private javax.swing.JToggleButton tbtnReportes;
     private javax.swing.JToggleButton tbtnTorneos;
-    private javax.swing.JToggleButton tbtnVentas;
     // End of variables declaration//GEN-END:variables
 }

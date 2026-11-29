@@ -1,9 +1,11 @@
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\controlador\ControladorAlquiler.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\controlador\ControladorCliente.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\controlador\ControladorMaquina.java
+C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\controlador\ControladorReporte.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\modelo\Alquiler.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\modelo\Cliente.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\modelo\dto\AlquilerResumenDTO.java
+C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\modelo\dto\IngresoDiarioDTO.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\modelo\Maquina.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\modelo\TipoMaquina.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\utilitario\Conexion.java
@@ -16,3 +18,4 @@ C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\Proyecto
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\vista\panels\PnlAlquiler.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\vista\panels\PnlCliente.java
 C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\vista\panels\PnlMaquina.java
+C:\Users\Joaqu\OneDrive\Documentos\Programación\ProyectoPOO-Gamecenter\ProyectoGameCenter\src\main\java\vista\panels\PnlReportesAlquiler.java

@@ -55,7 +55,7 @@
                       <Component id="tbtnEquipos" alignment="0" max="32767" attributes="0"/>
                       <Component id="tbtnMaquinas" alignment="1" max="32767" attributes="0"/>
                       <Component id="tbtnClientes" alignment="1" max="32767" attributes="0"/>
-                      <Component id="tbtnVentas" alignment="0" max="32767" attributes="0"/>
+                      <Component id="tbtnReportes" alignment="0" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
@@ -76,7 +76,7 @@
                   <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                   <Component id="tbtnTorneos" pref="60" max="32767" attributes="0"/>
                   <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
-                  <Component id="tbtnVentas" pref="60" max="32767" attributes="0"/>
+                  <Component id="tbtnReportes" pref="60" max="32767" attributes="0"/>
                   <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
               </Group>
           </Group>
@@ -204,7 +204,7 @@
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="tbtnClientesActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JToggleButton" name="tbtnVentas">
+        <Component class="javax.swing.JToggleButton" name="tbtnReportes">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="38" green="2d" red="20" type="rgb"/>
@@ -215,7 +215,7 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Dubai" size="18" style="1"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="VENTAS"/>
+            <Property name="text" type="java.lang.String" value="REPORTES"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                 <LineBorder roundedCorners="true" thickness="2">
@@ -224,6 +224,9 @@
               </Border>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="tbtnReportesActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

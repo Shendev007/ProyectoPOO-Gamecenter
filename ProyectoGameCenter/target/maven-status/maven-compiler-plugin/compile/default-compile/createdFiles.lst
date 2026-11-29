@@ -12,12 +12,15 @@ modelo\Alquiler.class
 vista\dialogs\DlgCrearClienteEmergente.class
 controlador\ControladorAlquiler.class
 vista\dialogs\DlgConfirmarFinAlquilerEmergente$1$1.class
+vista\panels\PnlReportesAlquiler$1.class
+modelo\dto\IngresoDiarioDTO.class
 vista\dialogs\DlgSeleccionarClienteEmergente$1.class
 vista\forms\FrmPrincipal.class
 vista\panels\PnlAlquiler$2.class
 vista\dialogs\DlgSeleccionarClienteEmergente$2$1.class
 modelo\dto\AlquilerResumenDTO.class
 vista\panels\PnlMaquina$1.class
+vista\panels\PnlReportesAlquiler.class
 vista\panels\PnlMaquina.class
 controlador\ControladorMaquina.class
 vista\panels\PnlCliente$2.class
@@ -27,6 +30,7 @@ utilitario\PruebaConexion.class
 vista\dialogs\DlgSeleccionarClienteEmergente$2.class
 vista\dialogs\DlgCrearClienteEmergente$1.class
 modelo\Cliente.class
+controlador\ControladorReporte.class
 vista\panels\PnlAlquiler$1.class
 modelo\TipoMaquina.class
 vista\panels\PnlAlquiler$4.class

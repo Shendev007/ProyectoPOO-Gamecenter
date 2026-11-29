@@ -88,7 +88,11 @@ public class ControladorAlquiler {
         try (Connection cn = Conexion.conectar()){
             PreparedStatement st = cn.prepareStatement(sql);
             st.setString(1, idAlquiler);
-            st.executeUpdate();
+            
+            int filas = st.executeUpdate();
+            if(filas == 0){
+                throw new IllegalStateException("El alquiler seleccionado ya terminó o no existe.");
+            }
         } catch (SQLException ex) {
             throw new ErrorBaseDatosException("Error al terminar el alquiler", ex);
         }
