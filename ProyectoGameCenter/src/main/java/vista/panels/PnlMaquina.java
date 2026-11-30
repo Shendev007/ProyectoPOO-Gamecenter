@@ -154,7 +154,6 @@ public class PnlMaquina extends javax.swing.JPanel {
         btnGrabar.setBackground(new java.awt.Color(32, 48, 64));
         btnGrabar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         btnGrabar.setText("Registrar máquina");
-        btnGrabar.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
         btnGrabar.addActionListener(this::btnGrabarActionPerformed);
 
         jLabel1.setFont(new java.awt.Font("Dubai", 1, 40)); // NOI18N
@@ -210,7 +209,7 @@ public class PnlMaquina extends javax.swing.JPanel {
                     .addComponent(cbxEstadoNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(48, 48, 48)
                 .addComponent(btnGrabar)
-                .addContainerGap(48, Short.MAX_VALUE))
+                .addContainerGap(39, Short.MAX_VALUE))
         );
 
         tabMaquina.addTab("Nuevo", jPanel1);

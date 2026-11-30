@@ -452,8 +452,6 @@ public class PnlCliente extends javax.swing.JPanel {
         btnGuardarMembresia.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
         btnGuardarMembresia.addActionListener(this::btnGuardarMembresiaActionPerformed);
 
-        lblFotoVIP.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
