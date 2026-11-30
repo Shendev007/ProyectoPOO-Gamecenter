@@ -4,7 +4,6 @@ package vista.forms;
 import java.awt.CardLayout;
 import vista.panels.PnlAlquiler;
 import vista.panels.PnlCliente;
-import vista.panels.PnlEquipo;
 import vista.panels.PnlMaquina;
 import vista.panels.PnlReportesAlquiler;
 
@@ -16,7 +15,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
         pnlContenido.add(new PnlCliente(), "clientes");
         pnlContenido.add(new PnlMaquina(), "maquinas");
         pnlContenido.add(new PnlReportesAlquiler(), "reportes");
-        pnlContenido.add(new PnlEquipo(), "equipos");
         
         //AJUSTA EL TAMAÑO DE LOS COMPONENTES AL PREFERIDO.
         pack();
