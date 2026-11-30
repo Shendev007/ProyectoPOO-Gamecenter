@@ -4,6 +4,7 @@ package vista.forms;
 import java.awt.CardLayout;
 import vista.panels.PnlAlquiler;
 import vista.panels.PnlCliente;
+import vista.panels.PnlEquipo;
 import vista.panels.PnlMaquina;
 import vista.panels.PnlReportesAlquiler;
 
@@ -15,6 +16,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         pnlContenido.add(new PnlCliente(), "clientes");
         pnlContenido.add(new PnlMaquina(), "maquinas");
         pnlContenido.add(new PnlReportesAlquiler(), "reportes");
+        pnlContenido.add(new PnlEquipo(), "equipos");
         
         //AJUSTA EL TAMAÑO DE LOS COMPONENTES AL PREFERIDO.
         pack();
@@ -68,6 +70,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         tbtnEquipos.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         tbtnEquipos.setText("EQUIPOS");
         tbtnEquipos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 2, true));
+        tbtnEquipos.addActionListener(this::tbtnEquiposActionPerformed);
 
         tbtnMaquinas.setBackground(new java.awt.Color(32, 45, 56));
         btngMenu.add(tbtnMaquinas);
@@ -149,6 +152,10 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private void tbtnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tbtnReportesActionPerformed
         mostrarPanel("reportes");
     }//GEN-LAST:event_tbtnReportesActionPerformed
+
+    private void tbtnEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tbtnEquiposActionPerformed
+        mostrarPanel("equipos");
+    }//GEN-LAST:event_tbtnEquiposActionPerformed
 
     public static void main(String args[]) {
         /* Create and display the form */
