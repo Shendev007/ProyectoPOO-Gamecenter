@@ -16,7 +16,7 @@ VALUES
 
 INSERT INTO TipoMaquina (nombre_tipo, tarifa_hora)
 VALUES
-    ('PC',      4.00),  -- T0001
+    ('Computadora',      4.00),  -- T0001
     ('Consola', 6.00);  -- T0002
 
 -- 2. MÁQUINAS

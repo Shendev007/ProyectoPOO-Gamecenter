@@ -30,6 +30,7 @@ public class FrmLogin extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(70, 105, 140));
+        setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(70, 105, 140));
 
@@ -38,6 +39,7 @@ public class FrmLogin extends javax.swing.JFrame {
 
         txtUsuario.setBackground(new java.awt.Color(32, 48, 64));
         txtUsuario.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
+        txtUsuario.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
 
         lblClienteMembresia1.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         lblClienteMembresia1.setText("Contraseña");
@@ -45,6 +47,7 @@ public class FrmLogin extends javax.swing.JFrame {
         btnIngresar.setBackground(new java.awt.Color(32, 48, 64));
         btnIngresar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         btnIngresar.setText("Ingresar");
+        btnIngresar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
         btnIngresar.addActionListener(this::btnIngresarActionPerformed);
 
         jLabel6.setFont(new java.awt.Font("Dubai", 1, 36)); // NOI18N
@@ -53,6 +56,7 @@ public class FrmLogin extends javax.swing.JFrame {
 
         txtContra.setBackground(new java.awt.Color(32, 48, 64));
         txtContra.setFont(new java.awt.Font("Dubai", 0, 18)); // NOI18N
+        txtContra.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -63,11 +67,10 @@ public class FrmLogin extends javax.swing.JFrame {
                 .addGap(74, 74, 74)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnIngresar, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(txtContra, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
-                        .addComponent(lblClienteMembresia1)
-                        .addComponent(lblClienteMembresia)
-                        .addComponent(txtUsuario)))
+                    .addComponent(txtContra, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
+                    .addComponent(lblClienteMembresia1)
+                    .addComponent(lblClienteMembresia)
+                    .addComponent(txtUsuario))
                 .addContainerGap(76, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
