@@ -3,6 +3,13 @@
 USE gamecenter;
 
 START TRANSACTION;
+-- 0. USUARIOS
+
+INSERT INTO Usuario (nombre_usuario, clave_hash)
+VALUES
+    ('utp', '123'),
+    ('encargado02', 'TurnoTarde82'),
+    ('encargado03', 'GameCentro35');
 
 -- 1. TIPOS DE MÁQUINA
 -- Tarifas por hora en soles.
