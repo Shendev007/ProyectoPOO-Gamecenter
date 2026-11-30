@@ -35,8 +35,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
         pnlMenu = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
         tbtnAlquiler = new javax.swing.JToggleButton();
-        tbtnTorneos = new javax.swing.JToggleButton();
-        tbtnEquipos = new javax.swing.JToggleButton();
         tbtnMaquinas = new javax.swing.JToggleButton();
         tbtnClientes = new javax.swing.JToggleButton();
         tbtnReportes = new javax.swing.JToggleButton();
@@ -56,19 +54,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
         tbtnAlquiler.setText("ALQUILER");
         tbtnAlquiler.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 2, true));
         tbtnAlquiler.addActionListener(this::tbtnAlquilerActionPerformed);
-
-        tbtnTorneos.setBackground(new java.awt.Color(32, 45, 56));
-        btngMenu.add(tbtnTorneos);
-        tbtnTorneos.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        tbtnTorneos.setText("TORNEOS");
-        tbtnTorneos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 2, true));
-
-        tbtnEquipos.setBackground(new java.awt.Color(32, 45, 56));
-        btngMenu.add(tbtnEquipos);
-        tbtnEquipos.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        tbtnEquipos.setText("EQUIPOS");
-        tbtnEquipos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 2, true));
-        tbtnEquipos.addActionListener(this::tbtnEquiposActionPerformed);
 
         tbtnMaquinas.setBackground(new java.awt.Color(32, 45, 56));
         btngMenu.add(tbtnMaquinas);
@@ -100,8 +85,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(pnlMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(tbtnAlquiler, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(tbtnTorneos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(tbtnEquipos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(tbtnMaquinas, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(tbtnClientes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(tbtnReportes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -111,19 +94,15 @@ public class FrmPrincipal extends javax.swing.JFrame {
             pnlMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMenuLayout.createSequentialGroup()
                 .addComponent(lblLogo)
-                .addGap(26, 26, 26)
+                .addGap(140, 140, 140)
                 .addComponent(tbtnAlquiler, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addComponent(tbtnClientes, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addComponent(tbtnMaquinas, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
-                .addComponent(tbtnEquipos, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addComponent(tbtnTorneos, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
                 .addComponent(tbtnReportes, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
-                .addGap(24, 24, 24))
+                .addGap(66, 66, 66))
         );
 
         getContentPane().add(pnlMenu, java.awt.BorderLayout.LINE_START);
@@ -151,17 +130,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
         mostrarPanel("reportes");
     }//GEN-LAST:event_tbtnReportesActionPerformed
 
-    private void tbtnEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tbtnEquiposActionPerformed
-        mostrarPanel("equipos");
-    }//GEN-LAST:event_tbtnEquiposActionPerformed
-
     public static void main(String args[]) {
-        /* Create and display the form */
-        com.formdev.flatlaf.FlatDarkLaf.setup();
-        
-        java.awt.EventQueue.invokeLater(() -> {
-            new FrmPrincipal().setVisible(true);
-        });
+
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -171,9 +141,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel pnlMenu;
     private javax.swing.JToggleButton tbtnAlquiler;
     private javax.swing.JToggleButton tbtnClientes;
-    private javax.swing.JToggleButton tbtnEquipos;
     private javax.swing.JToggleButton tbtnMaquinas;
     private javax.swing.JToggleButton tbtnReportes;
-    private javax.swing.JToggleButton tbtnTorneos;
     // End of variables declaration//GEN-END:variables
 }

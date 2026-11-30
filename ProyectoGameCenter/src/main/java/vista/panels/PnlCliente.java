@@ -2,21 +2,33 @@
 package vista.panels;
 
 import controlador.ControladorCliente;
+import controlador.ControladorMembresia;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import modelo.Cliente;
 import utilitario.ErrorBaseDatosException;
 import javax.swing.JOptionPane;
 import java.util.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.text.DateFormatter;
 import modelo.ClienteRegular;
+import modelo.Membresia;
 
 public class PnlCliente extends javax.swing.JPanel {
     
     ControladorCliente con = new ControladorCliente();
+    ControladorMembresia conMembresia = new ControladorMembresia();
     String idClienteSeleccionado;
+    Cliente clienteMembresia;
+    DateTimeFormatter formatoMembresia = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     public PnlCliente() {
         initComponents();
         recargarClientes();
+        lblClienteMembresia.setText("Cliente pendiente de búsqueda");
+        btnGuardarMembresia.setEnabled(false);
         
         //USA EN LOS ENCABEZADOS DE LA TABLA LA FUENTE QUE SE ELIGIÓ.
         tablaClientes.getTableHeader().setFont(tablaClientes.getFont().deriveFont(java.awt.Font.BOLD));
@@ -47,7 +59,6 @@ public class PnlCliente extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error de base de datos", JOptionPane.ERROR_MESSAGE); ex.printStackTrace();
         }
     }
-
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -85,6 +96,20 @@ public class PnlCliente extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         btnConsultar = new javax.swing.JButton();
         btnRecargar = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        lblClienteMembresia = new javax.swing.JLabel();
+        txtDescuentoMembresia = new javax.swing.JTextField();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        txtDniMembresia = new javax.swing.JTextField();
+        jLabel17 = new javax.swing.JLabel();
+        txtFinMembresia = new javax.swing.JTextField();
+        btnBuscarClienteMembresia = new javax.swing.JButton();
+        jLabel18 = new javax.swing.JLabel();
+        txtInicioMembresia = new javax.swing.JTextField();
+        btnGuardarMembresia = new javax.swing.JButton();
+        lblFotoVIP = new javax.swing.JLabel();
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -138,38 +163,42 @@ public class PnlCliente extends javax.swing.JPanel {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(296, 296, 296)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(296, 296, 296)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel5))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtTelefonoNuevo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtNametagNuevo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(30, 30, 30))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3))
-                        .addGap(82, 82, 82)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtNombreNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtDniNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 30, Short.MAX_VALUE)))
-                .addGap(224, 224, 224))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel4)
+                                    .addComponent(jLabel5))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtTelefonoNuevo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtNametagNuevo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(30, 30, 30))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel3))
+                                .addGap(82, 82, 82)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtNombreNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtDniNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 18, Short.MAX_VALUE)))
+                        .addGap(224, 224, 224)))
+                .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnGrabar)
-                .addGap(375, 375, 375))
+                .addGap(342, 342, 342))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(60, 60, 60)
+                .addGap(16, 16, 16)
                 .addComponent(jLabel9)
                 .addGap(53, 53, 53)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -187,9 +216,9 @@ public class PnlCliente extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
                     .addComponent(txtNametagNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(67, 67, 67)
+                .addGap(91, 91, 91)
                 .addComponent(btnGrabar)
-                .addContainerGap(151, Short.MAX_VALUE))
+                .addContainerGap(128, Short.MAX_VALUE))
         );
 
         tabCliente.addTab("Nuevo", jPanel1);
@@ -371,6 +400,144 @@ public class PnlCliente extends javax.swing.JPanel {
 
         tabCliente.addTab("Lista y Modificar", jPanel2);
 
+        jPanel3.setBackground(new java.awt.Color(70, 105, 140));
+
+        jLabel6.setFont(new java.awt.Font("Dubai", 1, 48)); // NOI18N
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel6.setText("Membresía VIP");
+
+        lblClienteMembresia.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        lblClienteMembresia.setText("Cliente: ");
+
+        txtDescuentoMembresia.setBackground(new java.awt.Color(32, 48, 64));
+        txtDescuentoMembresia.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        txtDescuentoMembresia.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtDescuentoMembresia.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
+
+        jLabel15.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        jLabel15.setText("DNI del cliente");
+
+        jLabel16.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        jLabel16.setText("Fecha de vencimiento");
+
+        txtDniMembresia.setBackground(new java.awt.Color(32, 48, 64));
+        txtDniMembresia.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        txtDniMembresia.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
+
+        jLabel17.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        jLabel17.setText("Fecha de inicio");
+
+        txtFinMembresia.setBackground(new java.awt.Color(32, 48, 64));
+        txtFinMembresia.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        txtFinMembresia.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtFinMembresia.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
+
+        btnBuscarClienteMembresia.setBackground(new java.awt.Color(32, 48, 64));
+        btnBuscarClienteMembresia.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        btnBuscarClienteMembresia.setText("Buscar");
+        btnBuscarClienteMembresia.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
+        btnBuscarClienteMembresia.addActionListener(this::btnBuscarClienteMembresiaActionPerformed);
+
+        jLabel18.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        jLabel18.setText("Descuento (%)");
+
+        txtInicioMembresia.setBackground(new java.awt.Color(32, 48, 64));
+        txtInicioMembresia.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        txtInicioMembresia.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtInicioMembresia.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
+
+        btnGuardarMembresia.setBackground(new java.awt.Color(32, 48, 64));
+        btnGuardarMembresia.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        btnGuardarMembresia.setText("Guardar membresía");
+        btnGuardarMembresia.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
+        btnGuardarMembresia.addActionListener(this::btnGuardarMembresiaActionPerformed);
+
+        lblFotoVIP.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 378, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnBuscarClienteMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(112, 112, 112))
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(43, 43, 43)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(lblFotoVIP, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnGuardarMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanel3Layout.createSequentialGroup()
+                            .addComponent(jLabel18)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(txtDescuentoMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblClienteMembresia)
+                        .addGroup(jPanel3Layout.createSequentialGroup()
+                            .addComponent(jLabel17)
+                            .addGap(18, 18, 18)
+                            .addComponent(txtInicioMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(jLabel16)
+                            .addGap(12, 12, 12)
+                            .addComponent(txtFinMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(41, Short.MAX_VALUE))
+            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addGap(45, 45, 45)
+                    .addComponent(jLabel15)
+                    .addContainerGap(665, Short.MAX_VALUE)))
+            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addGap(210, 210, 210)
+                    .addComponent(txtDniMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(287, Short.MAX_VALUE)))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jLabel6)
+                .addGap(28, 28, 28)
+                .addComponent(btnBuscarClienteMembresia)
+                .addGap(8, 8, 8)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(lblClienteMembresia)
+                        .addGap(60, 60, 60))
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel16)
+                        .addComponent(jLabel17)
+                        .addComponent(txtFinMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtInicioMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(30, 30, 30)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel18)
+                    .addComponent(txtDescuentoMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnGuardarMembresia, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblFotoVIP, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26))
+            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addGap(132, 132, 132)
+                    .addComponent(jLabel15)
+                    .addContainerGap(441, Short.MAX_VALUE)))
+            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addGap(131, 131, 131)
+                    .addComponent(txtDniMembresia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(440, Short.MAX_VALUE)))
+        );
+
+        tabCliente.addTab("Membresía", jPanel3);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -379,32 +546,9 @@ public class PnlCliente extends javax.swing.JPanel {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(tabCliente)
+            .addComponent(tabCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 650, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnGrabarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGrabarActionPerformed
-        try {
-            Cliente c = new ClienteRegular();
-            c.setDni(txtDniNuevo.getText());
-            c.setNombre(txtNombreNuevo.getText());
-            c.setTelefono(txtTelefonoNuevo.getText());
-            c.setNametag(txtNametagNuevo.getText());
-            con.registrarCliente(c);
-            
-            JOptionPane.showMessageDialog(this, "Cliente registrado correctamente", "Operación exitosa", JOptionPane.INFORMATION_MESSAGE);
-            recargarClientes();
-            txtDniNuevo.setText("");
-            txtNombreNuevo.setText("");
-            txtTelefonoNuevo.setText("");
-            txtNametagNuevo.setText("");
-            
-        } catch (IllegalArgumentException ex){
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Campo inválido", JOptionPane.WARNING_MESSAGE); ex.printStackTrace();
-        } catch (ErrorBaseDatosException ex){
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error de base de datos", JOptionPane.ERROR_MESSAGE); ex.printStackTrace();
-        }
-    }//GEN-LAST:event_btnGrabarActionPerformed
 
     private void tablaClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaClientesMouseClicked
         int fila = tablaClientes.getSelectedRow();
@@ -481,10 +625,109 @@ public class PnlCliente extends javax.swing.JPanel {
         recargarClientes();
     }//GEN-LAST:event_btnRecargarActionPerformed
 
+    private void btnGrabarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGrabarActionPerformed
+        try {
+            Cliente c = new ClienteRegular();
+            c.setDni(txtDniNuevo.getText());
+            c.setNombre(txtNombreNuevo.getText());
+            c.setTelefono(txtTelefonoNuevo.getText());
+            c.setNametag(txtNametagNuevo.getText());
+            con.registrarCliente(c);
+
+            JOptionPane.showMessageDialog(this, "Cliente registrado correctamente", "Operación exitosa", JOptionPane.INFORMATION_MESSAGE);
+            recargarClientes();
+            txtDniNuevo.setText("");
+            txtNombreNuevo.setText("");
+            txtTelefonoNuevo.setText("");
+            txtNametagNuevo.setText("");
+
+        } catch (IllegalArgumentException ex){
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Campo inválido", JOptionPane.WARNING_MESSAGE); ex.printStackTrace();
+        } catch (ErrorBaseDatosException ex){
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error de base de datos", JOptionPane.ERROR_MESSAGE); ex.printStackTrace();
+        }
+    }//GEN-LAST:event_btnGrabarActionPerformed
+
+    private void btnGuardarMembresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarMembresiaActionPerformed
+        
+        String dniActual = txtDniMembresia.getText();
+        if(clienteMembresia == null || !dniActual.equals(clienteMembresia.getDni())) {
+            clienteMembresia = null;
+            btnGuardarMembresia.setEnabled(false);
+            lblClienteMembresia.setText("Cliente pendiente de búsqueda");
+            JOptionPane.showMessageDialog(this, "Busca al cliente antes de guardar.");
+            return;
+        }
+        
+        try {
+            LocalDate inicio = LocalDate.parse(txtInicioMembresia.getText().trim(), formatoMembresia);
+            
+            LocalDate fin = LocalDate.parse(txtFinMembresia.getText().trim(), formatoMembresia);
+            
+            String textoDescuento = txtDescuentoMembresia.getText().trim();
+            
+            if (!textoDescuento.matches("[0-9]{1,2}([.,][0-9]{1,2})?")) {
+                JOptionPane.showMessageDialog(this,"Ingresa un descuento como 10 o 12,50.");
+                return;
+            }
+            
+            double descuento = Double.parseDouble(textoDescuento.replace(',', '.'));
+            
+            Membresia membresia = new Membresia(clienteMembresia, inicio, fin, descuento);
+            conMembresia.registrarMembresia(membresia);
+            
+            JOptionPane.showMessageDialog(this,"Membresía registrada para " + clienteMembresia.getNombre() + ".");
+            
+            clienteMembresia = null;
+            txtDniMembresia.setText("");
+            txtInicioMembresia.setText("");
+            txtFinMembresia.setText("");
+            txtDescuentoMembresia.setText("");
+            lblClienteMembresia.setText("Cliente pendiente de búsqueda");
+            btnGuardarMembresia.setEnabled(false);
+        } catch (DateTimeParseException ex) {
+            JOptionPane.showMessageDialog(this, "Ingresa fechas válidas con el formato DD-MM-YYYY.");
+        } catch (IllegalArgumentException ex){
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        } catch (ErrorBaseDatosException ex){
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error de la base de datos", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnGuardarMembresiaActionPerformed
+
+    private void btnBuscarClienteMembresiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarClienteMembresiaActionPerformed
+        String dni = txtDniMembresia.getText();
+        
+        clienteMembresia = null;
+        btnGuardarMembresia.setEnabled(false);
+        lblClienteMembresia.setText("Cliente pendiente de búsqueda");
+        
+        if(!dni.matches("[0-9]{8}")) {
+            JOptionPane.showMessageDialog(this, "El DNI debe tener 8 dígitos.");
+            return;
+        }
+        
+        try {
+            clienteMembresia = con.buscarPorDni(dni);
+            
+            if(clienteMembresia == null){
+                lblClienteMembresia.setText("Cliente no encontrado");
+                return;
+            }
+            
+            lblClienteMembresia.setText("Cliente: "+ clienteMembresia.getNombre());
+            btnGuardarMembresia.setEnabled(true);
+            
+        } catch (ErrorBaseDatosException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error de base de datos", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnBuscarClienteMembresiaActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBuscarClienteMembresia;
     private javax.swing.JButton btnConsultar;
     private javax.swing.JButton btnGrabar;
     private javax.swing.JButton btnGuardarCambios;
+    private javax.swing.JButton btnGuardarMembresia;
     private javax.swing.JButton btnRecargar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
@@ -492,23 +735,35 @@ public class PnlCliente extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable2;
     private javax.swing.JLabel lblClienteCod;
+    private javax.swing.JLabel lblClienteMembresia;
+    private javax.swing.JLabel lblFotoVIP;
     private javax.swing.JTabbedPane tabCliente;
     private javax.swing.JTable tablaClientes;
     private javax.swing.JTextField txtBuscarDni;
+    private javax.swing.JTextField txtDescuentoMembresia;
+    private javax.swing.JTextField txtDniMembresia;
     private javax.swing.JTextField txtDniModificar;
     private javax.swing.JTextField txtDniNuevo;
+    private javax.swing.JTextField txtFinMembresia;
+    private javax.swing.JTextField txtInicioMembresia;
     private javax.swing.JTextField txtNametagModificar;
     private javax.swing.JTextField txtNametagNuevo;
     private javax.swing.JTextField txtNombreModificar;
