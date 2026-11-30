@@ -13,13 +13,17 @@ public class Alquiler {
     private double importe_pagado;
     private String estado_alquiler = "Activo";
     
+    
     public LocalDateTime calcularFechaHoraFin(){
         return fecha_hora_inicio.plusMinutes(duracion);
     }
     
     public double calcularImporte(){
         double tarifaHora = maquinaAlquiler.getTipo().getTarifa_hora();
-        return tarifaHora*duracion/60.0;
+        double subtotal = tarifaHora*duracion/60.0;
+        
+        double total = clienteAlquiler.calcularTotalFinal(subtotal);
+        return Math.round(total*100.0)/100.0;
     }
 
     public String getId_alquiler() {

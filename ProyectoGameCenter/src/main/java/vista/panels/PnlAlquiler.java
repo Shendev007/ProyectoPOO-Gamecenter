@@ -51,8 +51,7 @@ public class PnlAlquiler extends javax.swing.JPanel {
         Maquina m = (Maquina) cbxMaquina.getSelectedItem();
         int indice = cbxDuracion.getSelectedIndex();
         
-        
-        if(m == null || indice<=0){
+        if(clienteSeleccionado == null || m == null || indice<=0){
             txtPrecio.setText("");
             txtVuelto.setText("");
             return;
@@ -66,6 +65,7 @@ public class PnlAlquiler extends javax.swing.JPanel {
         }
         
         Alquiler a = new Alquiler();
+        a.setClienteAlquiler(clienteSeleccionado);
         a.setMaquinaAlquiler(m);
         a.setDuracion(minutos);
         
@@ -662,8 +662,7 @@ public class PnlAlquiler extends javax.swing.JPanel {
             a.setMaquinaAlquiler(m);
             a.setDuracion(minutos);
             a.setFecha_hora_inicio(LocalDateTime.now());
-            double precioCobrado = Double.parseDouble(txtPrecio.getText());
-            a.setImporte_pagado(precioCobrado);
+            a.setImporte_pagado(a.calcularImporte());
             con.registrarAlquiler(a);
             mostrarPikachu("pikachuRegistro.png");
             
@@ -725,6 +724,7 @@ public class PnlAlquiler extends javax.swing.JPanel {
         }
 
         clienteSeleccionado = elegido;
+        actualizarPrecio();
         lblDniCliente.setText("DNI: "+elegido.getDni());
         lblNombreCliente.setText("Nombre: "+elegido.getNombre());
         lblNumeroCliente.setText("Teléfono: "+elegido.getTelefono());

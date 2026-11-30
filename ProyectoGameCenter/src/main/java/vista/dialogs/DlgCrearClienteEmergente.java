@@ -4,6 +4,7 @@ package vista.dialogs;
 import controlador.ControladorCliente;
 import javax.swing.JOptionPane;
 import modelo.Cliente;
+import modelo.ClienteRegular;
 import utilitario.ErrorBaseDatosException;
 
 public class DlgCrearClienteEmergente extends javax.swing.JDialog {
@@ -102,7 +103,7 @@ public class DlgCrearClienteEmergente extends javax.swing.JDialog {
 
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
         try {
-            Cliente c = new Cliente();
+            Cliente c = new ClienteRegular();
             c.setDni(txtDNI.getText());
             c.setNombre(TXTNombre.getText());
             c.setTelefono(txtTelefono.getText());

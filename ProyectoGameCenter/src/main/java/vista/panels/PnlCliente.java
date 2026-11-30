@@ -7,6 +7,7 @@ import utilitario.ErrorBaseDatosException;
 import javax.swing.JOptionPane;
 import java.util.*;
 import javax.swing.table.DefaultTableModel;
+import modelo.ClienteRegular;
 
 public class PnlCliente extends javax.swing.JPanel {
     
@@ -339,11 +340,12 @@ public class PnlCliente extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtBuscarDni, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel7)
-                    .addComponent(btnRecargar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(txtBuscarDni, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel7)
+                        .addComponent(btnRecargar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -383,7 +385,7 @@ public class PnlCliente extends javax.swing.JPanel {
 
     private void btnGrabarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGrabarActionPerformed
         try {
-            Cliente c = new Cliente();
+            Cliente c = new ClienteRegular();
             c.setDni(txtDniNuevo.getText());
             c.setNombre(txtNombreNuevo.getText());
             c.setTelefono(txtTelefonoNuevo.getText());
@@ -426,7 +428,7 @@ public class PnlCliente extends javax.swing.JPanel {
         }
         
         try {
-            Cliente c = new Cliente();
+            Cliente c = new ClienteRegular();
             c.setId_cliente(idClienteSeleccionado);
             c.setNombre(txtNombreModificar.getText());
             c.setDni(txtDniModificar.getText());

@@ -1,13 +1,15 @@
 
 package modelo;
 
-public class Cliente {
+public abstract class Cliente {
     
     private String id_cliente;
     private String dni;
     private String nombre;
     private String telefono;
     private String nametag;
+    
+    public abstract double calcularTotalFinal(double subtotal);
 
     public String getId_cliente() {
         return id_cliente;
