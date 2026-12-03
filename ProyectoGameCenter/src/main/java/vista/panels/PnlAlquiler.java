@@ -156,7 +156,6 @@ public class PnlAlquiler extends javax.swing.JPanel {
         buttonGroup1 = new javax.swing.ButtonGroup();
         tabAlquiler = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
         pnlSeleccionCliente = new javax.swing.JPanel();
         lblDniCliente = new javax.swing.JLabel();
         lblNumeroCliente = new javax.swing.JLabel();
@@ -179,6 +178,7 @@ public class PnlAlquiler extends javax.swing.JPanel {
         btnConfirmarPago = new javax.swing.JButton();
         lblFotoAlquiler = new javax.swing.JLabel();
         btnLimpiar = new javax.swing.JButton();
+        jLabel12 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablaAlquileresActivos = new javax.swing.JTable();
@@ -186,21 +186,20 @@ public class PnlAlquiler extends javax.swing.JPanel {
         txtCodigoBorrar = new javax.swing.JTextField();
         btnTerminarAlquiler = new javax.swing.JButton();
         btnRecargarAlquileresActivos = new javax.swing.JButton();
-        jLabel12 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tablaHistorial = new javax.swing.JTable();
         btnRecargarHistorial = new javax.swing.JButton();
-        jLabel13 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+
+        tabAlquiler.setBackground(new java.awt.Color(32, 48, 64));
+        tabAlquiler.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
 
         jPanel1.setBackground(new java.awt.Color(70, 105, 140));
 
-        jLabel1.setFont(new java.awt.Font("Dubai", 1, 36)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("REGISTRAR NUEVO ALQUILER");
-
         pnlSeleccionCliente.setBackground(new java.awt.Color(32, 48, 64));
-        pnlSeleccionCliente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        pnlSeleccionCliente.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
         pnlSeleccionCliente.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnlSeleccionClienteMouseClicked(evt);
@@ -269,6 +268,7 @@ public class PnlAlquiler extends javax.swing.JPanel {
 
         cbxMaquina.setBackground(new java.awt.Color(32, 48, 64));
         cbxMaquina.setFont(new java.awt.Font("Dubai", 1, 14)); // NOI18N
+        cbxMaquina.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         cbxMaquina.addActionListener(this::cbxMaquinaActionPerformed);
 
         jLabel5.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
@@ -277,6 +277,7 @@ public class PnlAlquiler extends javax.swing.JPanel {
         cbxDuracion.setBackground(new java.awt.Color(32, 48, 64));
         cbxDuracion.setFont(new java.awt.Font("Dubai", 1, 14)); // NOI18N
         cbxDuracion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- Elegir", "30 minutos", "1 hora", "2 horas", "3 horas", "4 horas", "5 horas", "6 horas", "7 horas", "8 horas" }));
+        cbxDuracion.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
         cbxDuracion.addActionListener(this::cbxDuracionActionPerformed);
 
         jLabel6.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
@@ -285,12 +286,14 @@ public class PnlAlquiler extends javax.swing.JPanel {
         txtPrecio.setEditable(false);
         txtPrecio.setBackground(new java.awt.Color(32, 48, 64));
         txtPrecio.setFont(new java.awt.Font("Dubai", 1, 14)); // NOI18N
+        txtPrecio.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
 
         jLabel7.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         jLabel7.setText("Monto Cliente:");
 
         txtMontoCliente.setBackground(new java.awt.Color(32, 48, 64));
         txtMontoCliente.setFont(new java.awt.Font("Dubai", 1, 14)); // NOI18N
+        txtMontoCliente.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
         txtMontoCliente.addActionListener(this::txtMontoClienteActionPerformed);
 
         jLabel8.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
@@ -299,78 +302,83 @@ public class PnlAlquiler extends javax.swing.JPanel {
         txtVuelto.setEditable(false);
         txtVuelto.setBackground(new java.awt.Color(32, 48, 64));
         txtVuelto.setFont(new java.awt.Font("Dubai", 1, 14)); // NOI18N
+        txtVuelto.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
 
-        btnConfirmarPago.setBackground(new java.awt.Color(32, 48, 64));
+        btnConfirmarPago.setBackground(new java.awt.Color(63, 130, 196));
         btnConfirmarPago.setFont(new java.awt.Font("Dubai", 1, 14)); // NOI18N
-        btnConfirmarPago.setText("CONFIRMAR PAGO");
+        btnConfirmarPago.setText("Confirmar pago");
         btnConfirmarPago.addActionListener(this::btnConfirmarPagoActionPerformed);
 
         lblFotoAlquiler.setIcon(new javax.swing.ImageIcon("C:\\Users\\Joaqu\\OneDrive\\Documentos\\Programación\\ProyectoPOO-Gamecenter\\ProyectoGameCenter\\src\\main\\resources\\imagenes\\pikachuBienvenido.png")); // NOI18N
 
         btnLimpiar.setIcon(new javax.swing.ImageIcon("C:\\Users\\Joaqu\\OneDrive\\Documentos\\Programación\\ProyectoPOO-Gamecenter\\ProyectoGameCenter\\src\\main\\resources\\imagenes\\basura.png")); // NOI18N
-        btnLimpiar.setBorder(null);
+        btnLimpiar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
+
+        jLabel12.setFont(new java.awt.Font("Dubai", 1, 40)); // NOI18N
+        jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel12.setText("Nuevo alquiler");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(45, 45, 45)
+                .addComponent(jLabel12)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(80, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(81, 81, 81)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel3))
+                        .addGap(63, 63, 63)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(pnlSeleccionCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(rbComputadora)
+                                .addGap(187, 187, 187)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel2)
-                                    .addComponent(jLabel3))
-                                .addGap(63, 63, 63)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(pnlSeleccionCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(rbComputadora)
-                                        .addGap(187, 187, 187)
-                                        .addComponent(lblFotoAlquiler, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(btnConfirmarPago)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(lblFotoAlquiler)))))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(rbConsola)
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel8)
+                                .addComponent(jLabel7)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(rbConsola)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel8)
-                                            .addComponent(jLabel7)
-                                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                    .addComponent(jLabel5)
-                                                    .addComponent(jLabel6))))
-                                        .addGap(99, 99, 99)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(txtPrecio)
-                                            .addComponent(txtMontoCliente)
-                                            .addComponent(txtVuelto)
-                                            .addComponent(cbxDuracion, 0, 246, Short.MAX_VALUE)
-                                            .addComponent(cbxMaquina, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                                .addGap(86, 86, 86)
-                                .addComponent(btnConfirmarPago))))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(65, Short.MAX_VALUE))
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel5)
+                                        .addComponent(jLabel6))))
+                            .addGap(99, 99, 99)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(txtPrecio)
+                                .addComponent(txtMontoCliente)
+                                .addComponent(txtVuelto)
+                                .addComponent(cbxDuracion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(cbxMaquina, javax.swing.GroupLayout.PREFERRED_SIZE, 246, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(32, 32, 32)
-                .addComponent(jLabel1)
+                .addGap(37, 37, 37)
+                .addComponent(jLabel12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(85, 85, 85)
-                        .addComponent(jLabel2))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(30, 30, 30)
-                        .addComponent(pnlSeleccionCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(33, 33, 33)
+                        .addComponent(pnlSeleccionCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(33, 33, 33))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(91, 91, 91)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -395,13 +403,13 @@ public class PnlAlquiler extends javax.swing.JPanel {
                             .addComponent(txtMontoCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(lblFotoAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel8)
-                    .addComponent(txtVuelto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnConfirmarPago))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel8)
+                        .addComponent(txtVuelto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnConfirmarPago, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(58, Short.MAX_VALUE))
         );
 
         tabAlquiler.addTab("Nuevo", jPanel1);
@@ -437,63 +445,66 @@ public class PnlAlquiler extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(tablaAlquileresActivos);
 
-        jLabel10.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        jLabel10.setText("Codigo:");
+        jLabel10.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        jLabel10.setText("Codigo");
 
         txtCodigoBorrar.setEditable(false);
         txtCodigoBorrar.setBackground(new java.awt.Color(32, 48, 64));
-        txtCodigoBorrar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
+        txtCodigoBorrar.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        txtCodigoBorrar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
 
-        btnTerminarAlquiler.setBackground(new java.awt.Color(32, 48, 64));
-        btnTerminarAlquiler.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        btnTerminarAlquiler.setText("TERMINAR ALQUILER");
+        btnTerminarAlquiler.setBackground(new java.awt.Color(63, 130, 196));
+        btnTerminarAlquiler.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        btnTerminarAlquiler.setText("Terminar alquiler");
         btnTerminarAlquiler.addActionListener(this::btnTerminarAlquilerActionPerformed);
 
-        btnRecargarAlquileresActivos.setBackground(new java.awt.Color(32, 48, 64));
-        btnRecargarAlquileresActivos.setText("↻");
+        btnRecargarAlquileresActivos.setBackground(new java.awt.Color(63, 130, 196));
+        btnRecargarAlquileresActivos.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        btnRecargarAlquileresActivos.setText("Actualizar");
         btnRecargarAlquileresActivos.addActionListener(this::btnRecargarAlquileresActivosActionPerformed);
 
-        jLabel12.setFont(new java.awt.Font("Dubai", 1, 36)); // NOI18N
-        jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel12.setText("ALQUILERES ACTIVOS");
+        jLabel9.setFont(new java.awt.Font("Dubai", 1, 40)); // NOI18N
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel9.setText("Alquileres activos");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel12, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(40, 40, 40)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 780, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(183, 183, 183)
-                        .addComponent(jLabel10)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtCodigoBorrar, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(58, 58, 58)
-                        .addComponent(btnTerminarAlquiler))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(btnRecargarAlquileresActivos, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jLabel10)
+                        .addGap(18, 18, 18)
+                        .addComponent(txtCodigoBorrar, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnTerminarAlquiler))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(40, 40, 40)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 780, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel9)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnRecargarAlquileresActivos)))))
                 .addContainerGap(40, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(32, 32, 32)
-                .addComponent(jLabel12)
-                .addGap(5, 5, 5)
-                .addComponent(btnRecargarAlquileresActivos, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 343, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
+                .addGap(33, 33, 33)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel10)
+                    .addComponent(jLabel9)
+                    .addComponent(btnRecargarAlquileresActivos, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTerminarAlquiler)
                     .addComponent(txtCodigoBorrar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnTerminarAlquiler))
-                .addGap(55, 55, 55))
+                    .addComponent(jLabel10))
+                .addContainerGap(93, Short.MAX_VALUE))
         );
 
         tabAlquiler.addTab("Activos", jPanel2);
@@ -523,37 +534,40 @@ public class PnlAlquiler extends javax.swing.JPanel {
         tablaHistorial.getTableHeader().setReorderingAllowed(false);
         jScrollPane2.setViewportView(tablaHistorial);
 
-        btnRecargarHistorial.setBackground(new java.awt.Color(32, 48, 64));
-        btnRecargarHistorial.setText("↻");
+        btnRecargarHistorial.setBackground(new java.awt.Color(63, 130, 196));
+        btnRecargarHistorial.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
+        btnRecargarHistorial.setText("Actualizar");
         btnRecargarHistorial.setPreferredSize(new java.awt.Dimension(36, 36));
         btnRecargarHistorial.addActionListener(this::btnRecargarHistorialActionPerformed);
 
-        jLabel13.setFont(new java.awt.Font("Dubai", 1, 36)); // NOI18N
-        jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel13.setText("HISTORIAL DE ALQUILERES");
+        jLabel11.setFont(new java.awt.Font("Dubai", 1, 40)); // NOI18N
+        jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel11.setText("Historial de alquileres");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+            .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap(40, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnRecargarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jLabel11)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnRecargarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 780, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(40, 40, 40))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(65, 65, 65)
-                .addComponent(jLabel13)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnRecargarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 343, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(97, Short.MAX_VALUE))
+                .addGap(32, 32, 32)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel11)
+                    .addComponent(btnRecargarHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 414, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(78, Short.MAX_VALUE))
         );
 
         tabAlquiler.addTab("Historial", jPanel3);
@@ -759,10 +773,9 @@ public class PnlAlquiler extends javax.swing.JPanel {
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JComboBox<String> cbxDuracion;
     private javax.swing.JComboBox<modelo.Maquina> cbxMaquina;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -770,6 +783,7 @@ public class PnlAlquiler extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

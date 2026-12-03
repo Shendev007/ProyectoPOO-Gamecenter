@@ -44,10 +44,9 @@ public class FrmLogin extends javax.swing.JFrame {
         lblClienteMembresia1.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         lblClienteMembresia1.setText("Contraseña");
 
-        btnIngresar.setBackground(new java.awt.Color(32, 48, 64));
+        btnIngresar.setBackground(new java.awt.Color(63, 130, 196));
         btnIngresar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         btnIngresar.setText("Ingresar");
-        btnIngresar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
         btnIngresar.addActionListener(this::btnIngresarActionPerformed);
 
         jLabel6.setFont(new java.awt.Font("Dubai", 1, 36)); // NOI18N

@@ -151,7 +151,7 @@ public class PnlMaquina extends javax.swing.JPanel {
         cbxEstadoNuevo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- Elegir", "Habilitada", "Mantenimiento", "Retirada" }));
         cbxEstadoNuevo.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
 
-        btnGrabar.setBackground(new java.awt.Color(32, 48, 64));
+        btnGrabar.setBackground(new java.awt.Color(63, 130, 196));
         btnGrabar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         btnGrabar.setText("Registrar máquina");
         btnGrabar.addActionListener(this::btnGrabarActionPerformed);
@@ -266,9 +266,9 @@ public class PnlMaquina extends javax.swing.JPanel {
         jLabel11.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         jLabel11.setText("Estado:");
 
-        btnGuardarCambios.setBackground(new java.awt.Color(32, 48, 64));
+        btnGuardarCambios.setBackground(new java.awt.Color(63, 130, 196));
         btnGuardarCambios.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
-        btnGuardarCambios.setText("GUARDAR CAMBIOS");
+        btnGuardarCambios.setText("Guardar cambios");
         btnGuardarCambios.addActionListener(this::btnGuardarCambiosActionPerformed);
 
         txtNombreModificar.setBackground(new java.awt.Color(32, 48, 64));
@@ -373,7 +373,7 @@ public class PnlMaquina extends javax.swing.JPanel {
         txtTarifaComputadoraNueva.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         txtTarifaComputadoraNueva.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
 
-        btnComputadoraActualizar.setBackground(new java.awt.Color(32, 48, 64));
+        btnComputadoraActualizar.setBackground(new java.awt.Color(63, 130, 196));
         btnComputadoraActualizar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         btnComputadoraActualizar.setText("Actualizar");
         btnComputadoraActualizar.addActionListener(this::btnComputadoraActualizarActionPerformed);
@@ -433,7 +433,7 @@ public class PnlMaquina extends javax.swing.JPanel {
         lblClienteCod6.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         lblClienteCod6.setText("Tarifa nueva (S/):");
 
-        btnConsolaActualizar.setBackground(new java.awt.Color(32, 48, 64));
+        btnConsolaActualizar.setBackground(new java.awt.Color(63, 130, 196));
         btnConsolaActualizar.setFont(new java.awt.Font("Dubai", 1, 18)); // NOI18N
         btnConsolaActualizar.setText("Actualizar");
         btnConsolaActualizar.addActionListener(this::btnConsolaActualizarActionPerformed);

@@ -95,10 +95,9 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
         txtHasta.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtHasta.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
 
-        btnConsultar.setBackground(new java.awt.Color(32, 48, 64));
+        btnConsultar.setBackground(new java.awt.Color(63, 130, 196));
         btnConsultar.setFont(new java.awt.Font("Dubai", 1, 24)); // NOI18N
         btnConsultar.setText("Consultar");
-        btnConsultar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
         btnConsultar.addActionListener(this::btnConsultarActionPerformed);
 
         jTabbedPane1.setBackground(new java.awt.Color(32, 48, 64));
@@ -223,7 +222,7 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(30, Short.MAX_VALUE)
+                .addContainerGap(31, Short.MAX_VALUE)
                 .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 799, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(31, 31, 31))
         );
@@ -241,7 +240,7 @@ public class PnlReportesAlquiler extends javax.swing.JPanel {
                     .addComponent(btnConsultar))
                 .addGap(18, 18, 18)
                 .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 428, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(20, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
